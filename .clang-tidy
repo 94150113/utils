@@ -1,0 +1,87 @@
+---
+# TFTP1 项目 clang-tidy 配置
+#
+# 目标：机载任务关键嵌入式软件（B 级安全），C11 语言。
+# 补充 GJB8114 检查（通过 cppcheck --std=c99 --enable=all + MISRA 插件）。
+# 本文件配置 clang-tidy 中可执行的检查项。
+#
+Checks: |
+  # ── 必须启用的检查 ──────────────────────────────────────────
+  # 安全关键：clang 静态分析器（缓冲区溢出、空指针、UB 等）
+  clang-analyzer-*,
+
+  # GJB8114 兼容检查
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-reserved-identifier,
+  -bugprone-assignment-in-if-condition,
+
+  # 性能相关
+  performance-*,
+  -performance-no-int-to-ptr,
+
+  # 可移植性
+  portability-*,
+
+  # ── C 语言适用检查 ──────────────────────────────────────────
+  # 只保留对 C99 有意义的 misc 检查
+  misc-definitions-in-headers,
+  misc-static-assert,
+
+  # ── 可读性检查（部分启用） ──────────────────────────────────
+  readability-braces-around-statements,
+  readability-else-after-return,
+  readability-non-const-parameter,
+  readability-redundant-control-flow,
+  readability-simplify-boolean-expr,
+  readability-static-definition-in-anonymous-namespace,
+
+  # ── 冗余/废弃 ──────────────────────────────────────────────
+  -readability-identifier-length,
+  -readability-magic-numbers,
+  -readability-function-cognitive-complexity,
+  -readability-isolate-declaration,
+  -readability-convert-member-functions-to-static,
+  -readability-uppercase-literal-suffix,
+  -readability-avoid-const-params-in-decls,
+  -readability-named-parameter,
+  -readability-redundant-member-init,
+  -readability-identifier-naming,
+  -readability-redundant-string-init,
+  -readability-redundant-smartptr-get,
+  -readability-use-anyofallof,
+
+  # ── C++ 特有检查（C 代码中禁用） ────────────────────────────
+  -bugprone-dynamic-static-initializers,
+  -bugprone-forwarding-reference-overload,
+  -bugprone-lambda-function-name,
+  -bugprone-move-forwarding-reference,
+  -bugprone-unhandled-self-assignment,
+  -bugprone-unique-ptr-array-mismatch,
+  -bugprone-use-after-move,
+  -misc-no-recursion,
+  -misc-non-private-member-variables-in-classes,
+  -misc-unconventional-assign-operator,
+  -misc-unused-parameters,
+  -modernize-*,
+  -performance-for-range-copy,
+  -performance-move-const-arg,
+  -performance-move-constructor-init,
+  -performance-no-automatic-move,
+  -performance-trivially-destructible,
+  -portability-simd-intrinsics,
+  -readability-redundant-declaration,
+  -readability-redundant-function-ptr-dereference,
+  -readability-suspicious-call-argument,
+
+CheckOptions:
+  # clang-analyzer: 在头文件中也执行分析
+  - key:   clang-analyzer-core.utilization
+    value: true
+
+  # bugprone-suspicious-memset-comparison: 检查 memset 大小参数
+  - key:   bugprone-suspicious-memset-comparison.Threshold
+    value: 10
+
+# 禁止的检查（显式列表，防止继承默认值）
+...

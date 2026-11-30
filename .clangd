@@ -1,0 +1,19 @@
+# clangd 配置文件
+# 详细选项: https://clangd.llvm.org/config
+
+CompileFlags:
+  # compile_commands.json 已在项目根目录
+  # 默认 C11（AGENTS.md 规范）
+  Add: [-std=c11, -Wall, -Wextra, -Wpedantic, -Werror]
+
+Diagnostics:
+  UnusedIncludes: Strict
+  MissingIncludes: Strict
+
+Hover:
+  ShowAKA: Yes
+
+InlayHints:
+  Enabled: Yes
+  ParameterNames: Yes
+  DeducedTypes: Yes

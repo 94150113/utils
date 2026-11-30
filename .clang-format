@@ -1,0 +1,85 @@
+---
+# TFTP1 项目 clang-format 配置
+# 基于项目现有代码风格反推——函数定义 Allman 风格，控制流 K&R 风格
+# 如需调整，请先达成团队一致再修改此文件
+Language: Cpp
+# 实际上作用于 .c（C 语言），但 clang-format 需要 Language: Cpp 来正确处理
+# C99 语法特性（指定初始化器、复合字面量等）
+
+# ── 缩进 ─────────────────────────────────────────────────────────
+BasedOnStyle: Google
+
+IndentWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+
+# ── 列宽 ─────────────────────────────────────────────────────────
+ColumnLimit: 100
+
+# ── 换行与大括号 ─────────────────────────────────────────────────
+# 函数定义：Allman 风格（另起一行，与函数名同列）
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction:          true    # 函数定义大括号另起一行（Allman）
+  AfterControlStatement:  false   # 控制流大括号不另起一行（K&R）
+  AfterStruct:            true    # 结构体/类声明大括号另起一行
+  AfterEnum:              true    # 枚举声明大括号另起一行
+  BeforeElse:             false   # else 与 if 同行
+  BeforeCatch:            false   # catch 与 try 同行
+  SplitEmptyFunction:     false   # 空函数体不拆分
+  SplitEmptyRecord:       true    # 空结构体/类拆分
+
+# ── 空格 ─────────────────────────────────────────────────────────
+# 控制流关键字后加空格
+SpaceAfterCStyleCast:       false
+SpaceAfterLogicalNot:       false
+SpaceBeforeParens:          ControlStatements
+SpaceBeforeRangeBasedForLoop: true
+SpaceInEmptyBlock:          true
+SpacesInParentheses:        false
+SpacesInSquareBrackets:     false
+SpaceBeforeAssignmentOperators:  true
+
+# ── 函数声明/定义 ────────────────────────────────────────────────
+# 返回类型与函数名在同一行
+AlwaysBreakAfterReturnType: None
+
+# ── 指针与引用 ──────────────────────────────────────────────────
+# int *p 风格（指针符号附在变量名侧，空格在类型侧）
+DerivePointerAlignment:     false
+PointerAlignment:           Left
+
+# ── 参数与对齐 ──────────────────────────────────────────────────
+AlignAfterOpenBracket:      Align
+AlignConsecutiveAssignments: false
+AlignConsecutiveDeclarations: false
+AlignOperands:              Align
+AlignTrailingComments:      true
+
+# ── Switch ──────────────────────────────────────────────────────
+# case 在 switch 内缩进，break 与 case 对齐
+IndentCaseLabels:           true
+
+# ── 空行 ─────────────────────────────────────────────────────────
+# 函数定义后空行数
+MaxEmptyLinesToKeep:        2
+# 保留代码块末尾空行（不删除）
+KeepEmptyLinesAtEOF:        false
+
+# ── 杂项 ─────────────────────────────────────────────────────────
+# 允许单行函数（如果满足列宽）
+AllowShortFunctionsOnASingleLine:  None
+# 允许单行 if
+AllowShortIfStatementsOnASingleLine:  Never
+# 允许单行循环
+AllowShortLoopsOnASingleLine:     false
+# 排序 include
+IncludeBlocks:              Preserve
+# 禁止注释重新格式化
+ReflowComments:             false
+# 排序 using 声明
+SortIncludes:               false
+# C 语言空括号风格——函数声明 () 不带 void
+# C 中空参数列表应写 (void)，由代码规范保证
+...
